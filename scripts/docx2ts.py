@@ -7,7 +7,7 @@ import json, re, sys
 import docx
 
 DOCS, OUT = sys.argv[1], sys.argv[2]
-STATUS = {1: 'submitted', 2: 'submitted'}          # others: draft
+STATUS = {1: 'submitted', 2: 'submitted', 3: 'submitted', 4: 'submitted'}          # others: draft
 MEMBER = {'Hiếu': 'member-1', 'Hoàng': 'member-2', 'Tuấn Anh': 'member-3'}
 
 

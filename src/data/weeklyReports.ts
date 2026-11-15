@@ -159,7 +159,7 @@ export const WEEKLY_REPORTS: WeeklyReport[] = [
     "projectTitle": "TTY layer and job control",
     "designThinkingPage": "https://www.figma.com/board/VohV5EoTLyQ9YczJvytmDU",
     "taskManagementPage": "https://trello.com/b/fgC11Nz9/os-project-26126",
-    "status": "draft",
+    "status": "submitted",
     "summaryOfProgress": "Tuần 3 (01/11 – 08/11/2026) tập trung vào xử lý tín hiệu: làm rõ cách kernel biến phím Ctrl-C / Ctrl-Z thành tín hiệu tác động tới cả job tiền cảnh, và cách tiến trình dừng / chạy tiếp mà không gây deadlock. Nhóm lần theo luồng phím bấm → ngắt UART → consoleintr() → ksignal(-fgpgid, sig) → sigdeliver() → trạng thái tiến trình → shell, đọc mã ở cả ba phân hệ và chạy kiểm chứng trên QEMU.\n\nNguyên tắc chính đã được kiểm chứng trong mã: tín hiệu chỉ được đánh dấu, tiến trình tự xử lý tại điểm an toàn. sigdeliver() ghi SIGINT vào p->killed và SIGTSTP vào p->pendstop; tiến trình tự kết thúc bằng kexit(), hoặc tự chuyển sang STOPPED trong stopcheck() khi sắp quay về user space hay khi đang chờ ở console, pipe, pause(), waitpid(), tức là lúc không giữ khoá nào. SIGCONT đưa tiến trình STOPPED về RUNNABLE. Phía shell, fgjob() chờ bằng waitpid(..., WUNTRACED) nên biết cả khi job bị dừng và in “[1]+ Stopped”. Ở dấu nhắc, shell đọc lệnh ở chế độ Raw nên Ctrl-C chỉ là một byte, line editor của shell bỏ dòng đang gõ chứ không sinh tín hiệu.\n\nKết quả kiểm thử: 4/4 test Ctrl-C / Ctrl-Z trong test-jobctl.py PASS; demo counter → Ctrl-Z → Ctrl-P cho thấy counter ở trạng thái stop, fg chạy tiếp đúng số đếm, Ctrl-C kết thúc job. Nhóm cũng ghi nhận các giới hạn, ví dụ chưa có signal handler ở user space, tín hiệu kết thúc gửi tới tiến trình đang dừng chỉ có hiệu lực sau SIGCONT. Tiến độ bám sát kế hoạch tuần 3; cumulative progress theo lộ trình 7 tuần đạt khoảng 45%. Tuần 4 kiểm chứng jobs / fg / bg / kill %n và waitpid() với WNOHANG / WUNTRACED.",
     "technicalActivities": [
       {
@@ -193,16 +193,16 @@ export const WEEKLY_REPORTS: WeeklyReport[] = [
       "member-1": {
         "memberId": "member-1",
         "assignedRole": "TTY Layer",
-        "technicalWork": "Đọc nhánh ISIG trong consoleintr() và các điểm gọi stopcheck() trong consoleread(), pipe.c; chạy test-jobctl.py nhóm test Ctrl-C / Ctrl-Z; chạy demo counter → Ctrl-Z → Ctrl-P → fg → Ctrl-C; tổng hợp báo cáo tuần 3.",
-        "outputsAchieved": "kết quả kiểm thử (minh chứng c), demo (minh chứng d).",
+        "technicalWork": "Đọc nhánh ISIG trong consoleintr() và các điểm gọi stopcheck() trong consoleread(), pipe.c; chạy test-jobctl.py nhóm test Ctrl-C / Ctrl-Z; chạy demo counter → Ctrl-Z → Ctrl-P → fg → Ctrl-C; vẽ sơ đồ luồng phím → tín hiệu → trạng thái tiến trình trên Figma; tổng hợp báo cáo tuần 3.",
+        "outputsAchieved": "kết quả kiểm thử (minh chứng c), demo (minh chứng d), sơ đồ Figma tuần 3 (minh chứng e).",
         "completedTasksSummary": "",
         "evidenceLinks": ""
       },
       "member-3": {
         "memberId": "member-3",
         "assignedRole": "Shell & Testing",
-        "technicalWork": "Đọc fgjob(), setstatus(), printjob(), updatejobs() trong sh.c và các macro WIFSTOPPED / WSTOPSIG trong wait.h; đối chiếu kết quả test với ma trận kiểm thử, điền Actual Result cho TC-01, TC-02; cập nhật Trello tuần 3; vẽ sơ đồ luồng phím → tín hiệu → trạng thái tiến trình trên Figma.",
-        "outputsAchieved": "ma trận kiểm thử cập nhật, board Trello (minh chứng a), sơ đồ Figma tuần 3 (minh chứng e).",
+        "technicalWork": "Đọc fgjob(), setstatus(), printjob(), updatejobs() trong sh.c và các macro WIFSTOPPED / WSTOPSIG trong wait.h; đối chiếu kết quả test với ma trận kiểm thử, điền Actual Result cho TC-01, TC-02; cập nhật Trello tuần 3.",
+        "outputsAchieved": "ma trận kiểm thử cập nhật, board Trello (minh chứng a).",
         "completedTasksSummary": "",
         "evidenceLinks": ""
       }
@@ -232,7 +232,7 @@ export const WEEKLY_REPORTS: WeeklyReport[] = [
     "projectTitle": "TTY layer and job control",
     "designThinkingPage": "https://www.figma.com/board/VohV5EoTLyQ9YczJvytmDU",
     "taskManagementPage": "https://trello.com/b/fgC11Nz9/os-project-26126",
-    "status": "draft",
+    "status": "submitted",
     "summaryOfProgress": "Tuần 4 (08/11 – 15/11/2026) tập trung hoàn thiện job control: kiểm chứng đầy đủ luồng tiền cảnh / nền gồm waitpid() với WNOHANG / WUNTRACED, quyền đọc terminal (TIOCGPGRP / TIOCSPGRP, SIGTTIN) và các lệnh jobs, fg, bg, kill %n, chạy nền bằng &. Tuấn Anh chủ trì trình bày.\n\nNhóm phân biệt rõ ba khái niệm: Process (một tiến trình, có pid), Process Group (các tiến trình chung pgid, nhận tín hiệu cùng lúc) và Job (một dòng lệnh của shell, ứng với đúng một process group). Shell trao terminal cho job tiền cảnh bằng tcsetpgrp(), chờ bằng waitpid(pgid, WUNTRACED), rồi lấy lại terminal khi job kết thúc hoặc dừng. Trước mỗi dấu nhắc, shell gọi waitpid(-1, WNOHANG | WUNTRACED) để thu trạng thái job nền mà không bị chặn, thay cho SIGCHLD. bg và fg đều gửi SIGCONT cho cả nhóm; fg còn trao terminal và khôi phục chế độ terminal của job. Tiến trình nền gọi read() trên terminal sẽ gửi SIGTTIN cho nhóm của nó và tự dừng; sau fg thì đọc lại thành công.\n\nKết quả: toàn bộ test-jobctl.py 12/12 PASS, trong đó các test của tuần này là test_ctrl_z_bg_fg, test_ctrl_z_cpu_bound, test_background_read_stops; demo counter → Ctrl-Z → jobs → bg → jobs → fg → Ctrl-C và cat & → jobs → fg chạy đúng kịch bản. TC-03 (bg), TC-04 (fg), TC-06 (SIGTTIN) chuyển sang PASS. Giới hạn ghi nhận: chưa có session, tcsetpgrp() không kiểm tra quyền, output của job nền chen vào dòng đang gõ. Cumulative progress khoảng 60%. Tuần 5 kiểm chứng pipeline và các trường hợp đặc biệt.",
     "technicalActivities": [
       {
@@ -283,7 +283,7 @@ export const WEEKLY_REPORTS: WeeklyReport[] = [
     "codeReview": {
       "algorithmicDevelopment": "Vòng đời của một job phía shell: JOB_RUNNING (tiền cảnh hoặc nền) ⇄ JOB_STOPPED (do Ctrl-Z hoặc SIGTTIN; ra khỏi bằng fg / bg qua SIGCONT) → JOB_DONE (exit, Ctrl-C, kill %n) → JOB_FREE sau khi đã báo cho người dùng. Shell không dùng SIGCHLD vì xv6 không có signal handler; thay vào đó nó hỏi kernel: waitpid(-1, WNOHANG | WUNTRACED) trước mỗi dấu nhắc, và waitpid(pgid, WUNTRACED) khi có job tiền cảnh. Quyền với terminal tách thành hai việc: đọc (chỉ nhóm tiền cảnh, kiểm tra pgid == fgpgid trong consoleread) và nhận tín hiệu bàn phím (chỉ nhóm fgpgid). Khi job dừng, shell lưu chế độ terminal của job (tmodes) để fg khôi phục đúng, ví dụ chương trình đang ở chế độ Raw.",
       "sourceCodeEnhanced": "Tuần 4 nhóm không sửa mã nguồn mà rà soát: kernel/proc.c (kwaitpid, kwait); kernel/sysproc.c (sys_waitpid); kernel/wait.h; kernel/console.c (consoleioctl: TIOCGPGRP, TIOCSPGRP; consoleread: SIGTTIN); user/ulib.c (tcgetpgrp, tcsetpgrp); user/sh.c (builtin, jobarg, listjobs, updatejobs, setstatus, printjob, fgjob, runjob, getcmd).",
-      "testingResult": "Chạy python3 test-jobctl.py (12 kịch bản) trên Ubuntu / QEMU: 12/12 PASS. Các test của tuần 4: test_ctrl_z_bg_fg (Ctrl-Z → bg → jobs → fg → Ctrl-C, cuối cùng bảng job rỗng), test_ctrl_z_cpu_bound (spin → Ctrl-Z → kill %1 → jobs in “Killed”), test_background_read_stops (cat & → jobs in “Stopped (tty input)” → fg → gõ hello → cat in lại). Demo thủ công (minh chứng c, d): sau Ctrl-Z, Ctrl-P thấy “4 4 stop counter”; bg in “[1]+ Running counter &” và counter tiếp tục in số trong khi shell nhận lệnh; fg in “counter” rồi đếm tiếp; cat & in “[1] 5”, jobs in “[1]+ Stopped (tty input) cat”, fg rồi gõ hello thì cat in lại hello. Ma trận: TC-01 đến TC-04 và TC-06 PASS; test pipeline cũng PASS nhưng TC-05 được phân tích ở tuần 5."
+      "testingResult": "Chạy python3 test-jobctl.py (12 kịch bản) trên Ubuntu / QEMU: 12/12 PASS. Các test của tuần 4: test_ctrl_z_bg_fg (Ctrl-Z → bg → jobs → fg → Ctrl-C, cuối cùng bảng job rỗng), test_ctrl_z_cpu_bound (spin → Ctrl-Z → kill %1 → jobs in “Killed”), test_background_read_stops (cat & → jobs in “Stopped (tty input)” → fg → gõ hello → cat in lại). Demo thủ công (minh chứng c, d): sau Ctrl-Z, Ctrl-P thấy “4 4 stop counter”; bg in “[1]+ Running counter &” và counter tiếp tục in số trong khi shell nhận lệnh; fg in “counter” rồi đếm tiếp; cat & in “[1] 4”, jobs in “[1]+ Stopped (tty input) cat”, fg rồi gõ hello thì cat in lại hello. Ma trận: TC-01 đến TC-04 và TC-06 PASS; test pipeline cũng PASS nhưng TC-05 được phân tích ở tuần 5."
     },
     "todo": {
       "remainingIssues": "- Chưa có session và controlling terminal đầy đủ như POSIX: quyền đọc chỉ kiểm tra bằng pgid == fgpgid của terminal đang đọc.\n- TIOCSPGRP (tcsetpgrp()) không kiểm tra người gọi có ở tiền cảnh, cũng không kiểm tra nhóm pgid có tồn tại; tiến trình bất kỳ có thể chiếm terminal.\n- Ghi ra terminal từ nền luôn được phép (SIGTTOU chưa dùng): trong demo, số do counter chạy nền in ra chen vào giữa dòng lệnh đang gõ.\n- Shell biết job nền kết thúc nhờ hỏi trước mỗi dấu nhắc (không có SIGCHLD), nên thông báo “Done” chỉ hiện sau khi người dùng nhấn Enter.\n- Bảng job cố định 16 phần tử; dòng lệnh và tên lệnh tối đa 100 ký tự.",

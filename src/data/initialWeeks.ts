@@ -105,7 +105,7 @@ export const INITIAL_WEEKS: WeekRoadmap[] = [
       'Vì sao stopcheck() chỉ dừng ở điểm an toàn (tránh deadlock)'
     ],
     customReportDate: '2026-11-08',
-    status: 'in_progress',
+    status: 'reported',
     memberAssignments: {
       'member-1': ['Kiểm chứng Ctrl-C / Ctrl-Z trong consoleintr() và gửi tín hiệu tới fgpgid', 'Chạy test-jobctl.py ctrl, demo counter → Ctrl-Z → Ctrl-P', 'Tổng hợp báo cáo tuần 3'],
       'member-2': ['Phân tích sigdeliver(), ksignal(), stopcheck()', 'SIGINT / SIGTSTP / SIGCONT', 'Chủ trì trình bày tuần 3'],
@@ -118,7 +118,7 @@ export const INITIAL_WEEKS: WeekRoadmap[] = [
       { id: 'w3-3', text: 'Ảnh mã nguồn sigdeliver() / stopcheck() (minh chứng b)', completed: false, assignedMemberId: 'member-2' },
       { id: 'w3-4', text: 'Ảnh test + demo (minh chứng c, d)', completed: true, assignedMemberId: 'member-1' },
       { id: 'w3-5', text: 'Trello + Figma tuần 3 (minh chứng a, e)', completed: false, assignedMemberId: 'member-3' },
-      { id: 'w3-6', text: 'Nộp báo cáo tuần 3', completed: false, assignedMemberId: 'member-1' }
+      { id: 'w3-6', text: 'Nộp báo cáo tuần 3', completed: true, assignedMemberId: 'member-1' }
     ],
     demoScript: ['$ counter', 'counter[4]: 1', 'counter[4]: 2', '^Z', '[1]+ Stopped	counter', '# Ctrl-P → 4 4 stop   counter', '$ fg', 'counter', 'counter[4]: 5', '^C'],
     notes: 'Ở dấu nhắc, shell đọc lệnh ở chế độ Raw nên Ctrl-C chỉ là byte 3 do readline() xử lý, không phải tín hiệu.',
@@ -128,7 +128,7 @@ export const INITIAL_WEEKS: WeekRoadmap[] = [
     slideUrl: '',
     reportFileUrl: reportFile(3),
     report: report(3),
-    updatedAt: '2026-11-07T00:00:00Z'
+    updatedAt: '2026-11-15T03:00:00Z'
   },
   {
     weekNumber: 4,
@@ -141,7 +141,7 @@ export const INITIAL_WEEKS: WeekRoadmap[] = [
       'Phân biệt Process, Process Group và Job'
     ],
     customReportDate: '2026-11-15',
-    status: 'not_started',
+    status: 'reported',
     memberAssignments: {
       'member-1': ['Kiểm chứng TIOCGPGRP / TIOCSPGRP và nhánh SIGTTIN trong consoleread()', 'Demo cat & → jobs → fg', 'Tổng hợp báo cáo tuần 4'],
       'member-2': ['Phân tích kwaitpid(), WNOHANG, WUNTRACED, wait.h', 'Bảng mã trạng thái'],
@@ -150,21 +150,21 @@ export const INITIAL_WEEKS: WeekRoadmap[] = [
     deliverables: ['Bảng mã trạng thái waitpid()', 'Demo vòng đời job', 'Demo SIGTTIN', 'TC-03, TC-04, TC-06 có kết quả'],
     checklist: [
       { id: 'w4-1', text: 'test_ctrl_z_bg_fg, test_ctrl_z_cpu_bound, test_background_read_stops: PASS (chạy thử 07/11)', completed: true, assignedMemberId: 'member-3' },
-      { id: 'w4-2', text: 'Ảnh mã nguồn kwaitpid() (minh chứng b)', completed: false, assignedMemberId: 'member-2' },
-      { id: 'w4-3', text: 'Ảnh demo vòng đời job (minh chứng c)', completed: false, assignedMemberId: 'member-3' },
-      { id: 'w4-4', text: 'Ảnh demo cat & (minh chứng d)', completed: false, assignedMemberId: 'member-1' },
-      { id: 'w4-5', text: 'Trello + Figma tuần 4', completed: false, assignedMemberId: 'member-3' },
-      { id: 'w4-6', text: 'Nộp báo cáo tuần 4', completed: false, assignedMemberId: 'member-1' }
+      { id: 'w4-2', text: 'Ảnh mã nguồn kwaitpid() (minh chứng b)', completed: true, assignedMemberId: 'member-2' },
+      { id: 'w4-3', text: 'Ảnh demo vòng đời job (minh chứng c)', completed: true, assignedMemberId: 'member-3' },
+      { id: 'w4-4', text: 'Ảnh demo cat & (minh chứng d)', completed: true, assignedMemberId: 'member-1' },
+      { id: 'w4-5', text: 'Trello + Figma tuần 4', completed: true, assignedMemberId: 'member-3' },
+      { id: 'w4-6', text: 'Nộp báo cáo tuần 4', completed: true, assignedMemberId: 'member-1' }
     ],
-    demoScript: ['$ counter', '^Z', '[1]+ Stopped	counter', '$ jobs', '[1]+ Stopped	counter', '$ bg', '[1]+ Running	counter &', '$ fg', 'counter', '^C', '$ cat &', '[1] 5', '$ jobs', '[1]+ Stopped (tty input)	cat', '$ fg', 'cat', 'hello', 'hello'],
-    notes: 'Bản nháp báo cáo đã có sẵn; kết quả test là chạy thật ngày 07/11. Ảnh minh chứng chụp trong tuần 4.',
+    demoScript: ['$ counter', '^Z', '[1]+ Stopped	counter', '$ jobs', '[1]+ Stopped	counter', '$ bg', '[1]+ Running	counter &', '$ fg', 'counter', '^C', '$ cat &', '[1] 4', '$ jobs', '[1]+ Stopped (tty input)	cat', '$ fg', 'cat', 'hello', 'hello'],
+    notes: 'Đã nộp 15/11. Kết quả test chạy thật ngày 07/11; ảnh minh chứng a–e chụp trong tuần 4.',
     lecturerFeedback: '',
     postReportRequests: [],
     pdfUrl: '',
     slideUrl: '',
     reportFileUrl: reportFile(4),
     report: report(4),
-    updatedAt: '2026-11-07T00:00:00Z'
+    updatedAt: '2026-11-15T03:00:00Z'
   },
   {
     weekNumber: 5,
@@ -176,7 +176,7 @@ export const INITIAL_WEEKS: WeekRoadmap[] = [
       'Xử lý tiến trình mồ côi đang dừng (SIGHUP + SIGCONT)'
     ],
     customReportDate: '2026-11-22',
-    status: 'not_started',
+    status: 'in_progress',
     memberAssignments: {
       'member-1': ['Khôi phục chế độ TTY (tmodes, shell_tmodes)', 'Bảng điểm dừng an toàn và khoá được nhả', 'Tổng hợp báo cáo tuần 5'],
       'member-2': ['Dừng cả process group; reparent() gửi SIGHUP + SIGCONT', 'Demo thoát shell khi còn job đang dừng'],
